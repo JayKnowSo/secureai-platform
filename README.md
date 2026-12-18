@@ -1,7 +1,7 @@
 # SecureAI Platform
 
 ![CI](https://github.com/JayKnowSo/secureai-platform/actions/workflows/security.yml/badge.svg)
-![Tests](https://img.shields.io/badge/tests-34%20passing-brightgreen)
+![Tests](https://img.shields.io/badge/tests-36%20passing-brightgreen)
 ![OWASP LLM](https://img.shields.io/badge/OWASP%20LLM-Top%2010%20Coverage-blue)
 ![License](https://img.shields.io/badge/license-MIT-blue)
 
@@ -70,13 +70,13 @@ secureai report --output reports/
 
 ## Stack
 
-Python 3.12 · Claude API · Click · Pytest · pip-audit · Docker (non-root)
+Python 3.12 · Claude API (claude-sonnet-5-5, override with `SECUREAI_MODEL`) · Click · Pytest · pip-audit · Docker (non-root)
 
 ---
 
 ## Test Suite
 
-34 tests — TDD-first. Word boundary assertions enforce false-positive prevention on output path detection (LLM02).
+36 tests — TDD-first. Word boundary assertions enforce false-positive prevention on output path detection (LLM02).
 
 ```
 pytest tests/ -v

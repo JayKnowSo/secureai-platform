@@ -28,7 +28,7 @@ setup(
 
     # Your information
     author="Jemel Padilla",
-    author_email="your-email@example.com",
+    author_email="253646232+JayKnowSo@users.noreply.github.com",
 
     # Short description — appears in pip search results
     description="AI-powered cloud security auditing platform",

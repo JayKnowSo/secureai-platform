@@ -6,7 +6,7 @@
 ---
 
 ## Phase 1 — Core Scanner + AI CVE Analysis
-**Status: In Progress**  
+**Status: Complete**  
 **Timeline: Week 1**
 
 - [x] Project structure and CLI framework

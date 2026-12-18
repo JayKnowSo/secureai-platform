@@ -28,7 +28,7 @@ setup(
 
     # Your information
     author="Jemel Padilla",
-    author_email="your-email@example.com",
+    author_email="253646232+JayKnowSo@users.noreply.github.com",
 
     # Short description — appears in pip search results
     description="AI-powered cloud security auditing platform",
@@ -45,14 +45,13 @@ setup(
     python_requires=">=3.12",
 
     # Dependencies — same as requirements.txt
+    # Only what the code imports. Exact, audited pins live in requirements.txt
     install_requires=[
-        "click>=8.1.7",
-        "anthropic>=0.25.0",
-        "rich>=13.7.0",
-        "pyyaml>=6.0.1",
-        "httpx>=0.27.0",
+        "anthropic>=2.22.0",
         "boto3>=1.34.0",
-        "jinja2>=3.1.3",
+        "click>=8.1.7",
+        "pyyaml>=6.0.1",
+        "rich>=13.7.0",
     ],
 
     # CLI entry point

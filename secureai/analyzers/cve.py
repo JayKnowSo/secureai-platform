@@ -25,6 +25,10 @@ Phase 2: Uses real Claude API (ANTHROPIC_API_KEY required)
 import os
 from secureai.utils.output import console
 
+# Claude model for CVE analysis. Sonnet balances depth and cost for this task.
+# Override without a code change: export SECUREAI_MODEL=<model id>
+DEFAULT_MODEL = "claude-sonnet-5-5"
+
 
 class CVEAnalyzer:
     """
@@ -42,6 +46,7 @@ class CVEAnalyzer:
         # Prefer injected key (e.g. from AWS SSM), fall back to env var
         self.api_key = api_key or os.getenv("ANTHROPIC_API_KEY")
         self.use_mock = not self.api_key
+        self.model = os.getenv("SECUREAI_MODEL") or DEFAULT_MODEL
 
         if self.use_mock:
             console.print(
@@ -153,7 +158,7 @@ Be specific to the stack provided. Not generic advice.
 Format your response clearly with sections."""
 
             message = client.messages.create(
-                model="claude-opus-4-5",
+                model=self.model,
                 max_tokens=1024,
                 messages=[{"role": "user", "content": prompt}]
             )

@@ -297,3 +297,15 @@ TEST_KEY = "AKIAIOSFODNN7EXAMPLE"
         assert len(findings) == 0, (
             ".venv directory should be skipped"
         )
+
+# ── CVE analyzer model selection ────────────────────────────────────
+def test_cve_analyzer_uses_current_default_model(monkeypatch):
+    from secureai.analyzers.cve import CVEAnalyzer, DEFAULT_MODEL
+    monkeypatch.delenv("SECUREAI_MODEL", raising=False)
+    assert CVEAnalyzer().model == DEFAULT_MODEL == "claude-sonnet-5-5"
+
+
+def test_cve_analyzer_model_can_be_overridden(monkeypatch):
+    from secureai.analyzers.cve import CVEAnalyzer
+    monkeypatch.setenv("SECUREAI_MODEL", "claude-opus-5-5")
+    assert CVEAnalyzer().model == "claude-opus-5-5"
